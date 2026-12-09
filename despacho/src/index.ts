@@ -4,7 +4,6 @@ import { Worker } from "node:worker_threads";
 import express, { Request, Response } from "express";
 import { status } from "@grpc/grpc-js";
 import { consultarCupo, despachar, codigo } from "./grpc-cliente";
-import { ESTADO } from "./control-calidad";
 
 const PORT = Number(process.env.PORT ?? 3000);
 const SISTEMA = "AQUAMANTA";
@@ -159,5 +158,5 @@ app.get("/reporte", (req: Request, res: Response) => {
 });
 
 app.listen(PORT, () => {
-    console.log("servicio de despachos escuchando en el puerto: " + PORT + " (" + ESTADO + ")");
+    console.log("servicio de despachos escuchando en el puerto: " + PORT);
 });
