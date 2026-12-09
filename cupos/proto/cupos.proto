@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package acueducto;
+
+service Cupos {
+    rpc ConsultarCupo(SolicitudCupo) returns (Cupo);
+    rpc Despachar(SolicitudDespacho) returns (Despacho);
+}
+
+message SolicitudCupo {
+    string recurso = 1;
+}
+
+message Cupo {
+    string recurso = 1;
+    int32 disponible = 2;
+}
+
+message SolicitudDespacho {
+    string recurso = 1;
+    string barrio = 2;
+    int32 cantidad = 3;
+    string clave = 4;
+}
+
+message Despacho {
+    string recurso = 1;
+    string barrio = 2;
+    int32 cantidad = 3;
+    int32 restante = 4;
+    string clave = 5;
+}
